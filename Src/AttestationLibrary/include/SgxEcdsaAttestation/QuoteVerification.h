@@ -171,6 +171,8 @@ typedef enum _status
     STATUS_TCB_TD_RELAUNCH_ADVISED_CONFIGURATION_NEEDED
 } Status;
 
+QVL_API Status sgxAttestationGetQuote(const char *pemPckCertificate, char* quote);
+
 /**
  * This function is responsible for verifying provided quote against PCK certificates. 
  *

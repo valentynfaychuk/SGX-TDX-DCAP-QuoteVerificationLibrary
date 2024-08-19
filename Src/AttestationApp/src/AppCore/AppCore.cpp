@@ -32,9 +32,12 @@
 #include "AppCore.h"
 
 #include <utility>
+#include <iostream>
 #include "AppOptions.h"
 #include "IAttestationLibraryAdapter.h"
 #include "StatusPrinter.h"
+#include <SgxEcdsaAttestation/QuoteVerification.h>
+#include <SgxEcdsaAttestation/AttestationParsers.h>
 
 namespace intel { namespace sgx { namespace dcap {
 
@@ -139,5 +142,50 @@ bool AppCore::runVerification(const AppOptions& options, std::ostream& logger) c
         return false;
     }
 }
+
+//bool AppCore::runValyVerification(const AppOptions& options, std::ostream& logger) const
+//{
+//    try
+//    {
+////        //static constexpr char PEM_HEADER_STRING_X509_CRL[] = "-----BEGIN X509 CRL-----";
+////        //const auto expirationDate = options.expirationDate;
+//        const auto pckCert = fileReader->readContent(options.pckCertificateFile);
+//        const auto pckSigningChain = fileReader->readContent(options.pckSigningChainFile);
+////        const auto pckCertChain = pckSigningChain + pckCert;
+////        const auto trustedRootCACert = fileReader->readContent(options.trustedRootCACertificateFile);
+////        std::cout << "Starting to play with certificates" << std::endl;
+////        parser::x509::PckCertificate pckCertificate;
+////        pckCertificate.parse(pckCert); // parse PEM content
+////        std::cout << "Parsed the pck certificate" << pckCertificate.getTcb() << std::endl;
+////        // process the pckCertificate to extract quote bytes
+////        const auto extensions = pckCertificate.getExtensions();
+////        std::cout << "Found " << extensions.size() << " extensions" << std::endl;
+////        // find extension with the SGX_TYPE
+////        const auto sgxExtension = std::find_if(extensions.begin(), extensions.end(),
+////           [](const parser::x509::Extension &ext) {
+////               return ext.getName() == "1.2.840.113741.1.13.1";
+////           });
+////        // read the value of this extension
+////        if (sgxExtension == extensions.end())
+////        {
+////            std::cout << "No SGX extension found" << std::endl;
+////            return false;
+////        }
+////        std::cout << "Found the extension" << std::endl;
+////        const auto quoteBytes = sgxExtension->getValue();
+////        //auto akd = quote.getAttestKeyData();
+////        std::cout << "Quote attestation key: ";
+////        for(size_t j = 0; j < quoteBytes.size(); j++) fprintf(stdout, "%02X", quoteBytes[j]);
+////        std::cout << std::endl;
+////
+//        //const auto quoteVerifyStatus = dcap::sgxAttestationVerifyQuote(quoteBytes, pckCertChain, tcbInfo, qeIdentity);
+//        return true;
+//    }
+//    catch (const IFileReader::ReadFileException& e)
+//    {
+//        logger << "ERROR while trying to read input files: " << e.what();
+//        return false;
+//    }
+//}
 
 }}}

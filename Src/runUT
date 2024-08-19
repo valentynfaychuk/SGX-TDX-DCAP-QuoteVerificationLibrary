@@ -46,5 +46,5 @@ cmake ../ -DBUILD_ATTESTATION_APP=$BUILD_ATTESTATION_APP \
              -DBUILD_TESTS=$BUILD_TESTS \
              -DCMAKE_BUILD_TYPE=$type \
              "$@" \
-             && make && make install && ctest &&
+             && make && make install && ctest --output-on-failure &&
 popd

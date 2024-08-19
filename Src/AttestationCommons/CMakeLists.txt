@@ -116,7 +116,7 @@ if(MSVC)
     target_compile_definitions(${PROJECT_NAME} PUBLIC _ATTESTATIONCOMMONS_EXPORTS)
     target_compile_definitions(${PROJECT_NAME}Static PUBLIC ATTESTATIONCOMMONS_STATIC)
 else()
-    set_target_properties(${PROJECT_NAME} PROPERTIES LINK_FLAGS "-Wl,--exclude-libs,ALL") # hide external libs symbols in shared object, do not add it for Enclave as we use LDS file here
+    set_target_properties(${PROJECT_NAME} PROPERTIES LINK_FLAGS "-Wl") # hide external libs symbols in shared object, do not add it for Enclave as we use LDS file here
 endif()
 
 install(TARGETS ${PROJECT_NAME} DESTINATION lib)

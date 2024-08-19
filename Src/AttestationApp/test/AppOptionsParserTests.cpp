@@ -43,15 +43,15 @@ struct AppOptionsParserTests: public Test
 {
     AppOptionsParser parser;
 
-    const std::string quoteDefaultPath = "quote.dat";
-    const std::string trustedRootDefaultPath = "trustedRootCaCert.pem";
-    const std::string pckCertDefaultPath = "pckCert.pem";
-    const std::string pckSigningChainDefaultPath = "pckSignChain.pem";
-    const std::string tcbSignChainDefaultPath = "tcbSignChain.pem";
-    const std::string tcbInfoDefaultPath = "tcbInfo.json";
-    const std::string rootCaCrlDefaultPath = "rootCaCrl.der";
-    const std::string intermediateCaCrlDefaultPath = "intermediateCaCrl.der";
-    const std::string qeIdentityDefaultPath = "qeIdentity.json";
+    const std::string quoteDefaultPath = "/Users/valentynfaychuk/Projects/DeTEE/code/SGX-TDX-DCAP-QuoteVerificationLibrary/Src/AttestationApp/sampleData/quote.dat";
+    const std::string trustedRootDefaultPath = "/Users/valentynfaychuk/Projects/DeTEE/code/SGX-TDX-DCAP-QuoteVerificationLibrary/Src/AttestationApp/sampleData/trustedRootCaCert.pem";
+    const std::string pckCertDefaultPath = "/Users/valentynfaychuk/Projects/DeTEE/code/SGX-TDX-DCAP-QuoteVerificationLibrary/Src/AttestationApp/sampleData/pckCert.pem";
+    const std::string pckSigningChainDefaultPath = "/Users/valentynfaychuk/Projects/DeTEE/code/SGX-TDX-DCAP-QuoteVerificationLibrary/Src/AttestationApp/sampleData/pckSignChain.pem";
+    const std::string tcbSignChainDefaultPath = "/Users/valentynfaychuk/Projects/DeTEE/code/SGX-TDX-DCAP-QuoteVerificationLibrary/Src/AttestationApp/sampleData/tcbSignChain.pem";
+    const std::string tcbInfoDefaultPath = "/Users/valentynfaychuk/Projects/DeTEE/code/SGX-TDX-DCAP-QuoteVerificationLibrary/Src/AttestationApp/sampleData/tcbInfo.json";
+    const std::string rootCaCrlDefaultPath = "/Users/valentynfaychuk/Projects/DeTEE/code/SGX-TDX-DCAP-QuoteVerificationLibrary/Src/AttestationApp/sampleData/rootCaCrl.der";
+    const std::string intermediateCaCrlDefaultPath = "/Users/valentynfaychuk/Projects/DeTEE/code/SGX-TDX-DCAP-QuoteVerificationLibrary/Src/AttestationApp/sampleData/intermediateCaCrl.der";
+    const std::string qeIdentityDefaultPath = "/Users/valentynfaychuk/Projects/DeTEE/code/SGX-TDX-DCAP-QuoteVerificationLibrary/Src/AttestationApp/sampleData/qeIdentity.json";
 
     const std::string helpOutput = "Usage: [-h] [--trustedRootCaCert=<string>] [--pckSignChain=<string>] [--pckCert=<string>] [--tcbSignChain=<string>] [--tcbInfo=<string>] [--qeIdentity=<string>] [--qveIdentity=<string>] [--rootCaCrl=<string>] [--intermediateCaCrl=<string>] [--quote=<string>] [--expirationDate=<string>]\n\n"
             "--trustedRootCaCert=<string>             Trusted root CA Certificate file path, PEM format [=trustedRootCaCert.pem]\n"

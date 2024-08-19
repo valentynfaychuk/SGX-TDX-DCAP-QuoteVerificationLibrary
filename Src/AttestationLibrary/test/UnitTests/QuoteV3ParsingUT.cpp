@@ -167,7 +167,7 @@ TEST(QuoteV3ParsingUT, shouldParseAndValidateQuoteHeader)
     dcap::test::QuoteV3Generator generator;
 
     generator.withHeader(testHeader);
-    const auto quote = generator.buildQuote();
+    const auto quote = generator.withAuthDataSize(dcap::test::QUOTE_V3_AUTH_DATA_MIN_SIZE).buildQuote();
 
     dcap::Quote quoteObj;
 

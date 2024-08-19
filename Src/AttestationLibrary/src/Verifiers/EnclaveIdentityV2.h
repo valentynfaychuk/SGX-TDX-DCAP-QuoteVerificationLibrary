@@ -117,7 +117,6 @@ namespace intel { namespace sgx { namespace dcap {
 
         bool parseHexstringProperty(const rapidjson::Value &object, const std::string &propertyName, size_t length, std::vector<uint8_t> &saveAs);
         bool parseUintProperty(const rapidjson::Value &object, const std::string &propertyName, uint32_t &saveAs);
-
         bool parseID(const rapidjson::Value &input);
         bool parseTcbEvaluationDataNumber(const rapidjson::Value &input);
         bool parseTcbLevels(const rapidjson::Value &input);

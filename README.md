@@ -140,3 +140,16 @@ $ .\Build\Release\out\bin\Release\AttestationLibrary_UT.exe
 $ .\Build\Release\out\bin\Release\AttestationParsers_IT.exe
 $ .\Build\Release\out\bin\Release\AttestationParsers_UT.exe
 ````
+#### MacOS considerations
+You will need to install clang
+```
+brew install clang
+```
+You will need following environment variables to run cmake
+```
+-G "Unix Makefiles"
+-DCMAKE_CXX_COMPILER=clang++
+-DBUILD_DOCS=OFF
+-DBUILD_ATTESTATION_APP=ON
+-DBUILD_TESTS=ON
+```

@@ -35,6 +35,7 @@
 
 #include <algorithm>
 #include <iterator>
+#include <iostream>
 
 namespace intel { namespace sgx { namespace dcap {
 using namespace constants;
@@ -151,8 +152,10 @@ bool Quote::parse(const std::vector<uint8_t>& rawQuote)
     Ecdsa256BitQuoteV4AuthData localQuoteV4Auth{};
     if (localHeader.version == constants::QUOTE_VERSION_3)
     {
+        std::cout << "Quote version 3" << std::endl;
         if (!copyAndAdvance(localQuoteV3Auth, from, static_cast<size_t>(localAuthDataSize), rawQuote.end()))
         {
+            std::cout << "Can't read QUOTE v3 Auth data. Expected size: " << localAuthDataSize << std::endl;
             LOG_ERROR("Can't read QUOTE v3 Auth data. Expected size: {}", localAuthDataSize);
             return false;
         }

@@ -35,14 +35,17 @@
 namespace intel { namespace sgx { namespace dcap {
 
 namespace {
-    static const std::string quoteDefaultPath = "quote.dat";
-    static const std::string trustedRootDefaultPath = "trustedRootCaCert.pem";
-    static const std::string pckCertDefaultPath = "pckCert.pem";
-    static const std::string pckSigningChainDefaultPath = "pckSignChain.pem";
-    static const std::string tcbSignChainDefaultPath = "tcbSignChain.pem";
-    static const std::string tcbInfoDefaultPath = "tcbInfo.json";
-    static const std::string rootCaCrlDefaultPath = "rootCaCrl.der";
-    static const std::string intermediateCaCrlDefaultPath = "intermediateCaCrl.der";
+    static const std::string quoteDefaultPath = "/Users/valentynfaychuk/Projects/DeTEE/code/SGX-TDX-DCAP-QuoteVerificationLibrary/Src/AttestationApp/sampleData/quote.dat";
+//    static const std::string trustedRootDefaultPath = "/Users/valentynfaychuk/Projects/DeTEE/code/SGX-TDX-DCAP-QuoteVerificationLibrary/Src/AttestationApp/sampleData/realTrustedRootCaCert.pem";
+//    static const std::string pckCertDefaultPath = "/Users/valentynfaychuk/Projects/DeTEE/code/SGX-TDX-DCAP-QuoteVerificationLibrary/Src/AttestationApp/sampleData/realPckCert.pem";
+//    static const std::string pckSigningChainDefaultPath = "/Users/valentynfaychuk/Projects/DeTEE/code/SGX-TDX-DCAP-QuoteVerificationLibrary/Src/AttestationApp/sampleData/realPckSignChain.pem";
+    static const std::string trustedRootDefaultPath = "/Users/valentynfaychuk/Projects/DeTEE/code/SGX-TDX-DCAP-QuoteVerificationLibrary/Src/AttestationApp/sampleData/trustedRootCaCert.pem";
+    static const std::string pckCertDefaultPath = "/Users/valentynfaychuk/Projects/DeTEE/code/SGX-TDX-DCAP-QuoteVerificationLibrary/Src/AttestationApp/sampleData/pckCert.pem";
+    static const std::string pckSigningChainDefaultPath = "/Users/valentynfaychuk/Projects/DeTEE/code/SGX-TDX-DCAP-QuoteVerificationLibrary/Src/AttestationApp/sampleData/pckSignChain.pem";
+    static const std::string tcbSignChainDefaultPath = "/Users/valentynfaychuk/Projects/DeTEE/code/SGX-TDX-DCAP-QuoteVerificationLibrary/Src/AttestationApp/sampleData/tcbSignChain.pem";
+    static const std::string tcbInfoDefaultPath = "/Users/valentynfaychuk/Projects/DeTEE/code/SGX-TDX-DCAP-QuoteVerificationLibrary/Src/AttestationApp/sampleData/tcbInfo.json";
+    static const std::string rootCaCrlDefaultPath = "/Users/valentynfaychuk/Projects/DeTEE/code/SGX-TDX-DCAP-QuoteVerificationLibrary/Src/AttestationApp/sampleData/rootCaCrl.der";
+    static const std::string intermediateCaCrlDefaultPath = "/Users/valentynfaychuk/Projects/DeTEE/code/SGX-TDX-DCAP-QuoteVerificationLibrary/Src/AttestationApp/sampleData/intermediateCaCrl.der";
     static const std::string qeIdentityDefaultPath = "";
     static const std::string qveIdentityDefaultPath = "";
     static const std::string expirationDateDefault = std::to_string(std::chrono::system_clock::to_time_t(std::chrono::system_clock::now()));

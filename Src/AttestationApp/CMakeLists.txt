@@ -32,13 +32,19 @@ file(GLOB SOURCE_FILES src/AppCore/*.cpp)
 
 add_library(AppCore ${SOURCE_FILES})
 
-target_include_directories(AppCore PUBLIC ${ATTESTATION_LIBRARY_API_INCLUDE} src)
+target_include_directories(AppCore PUBLIC
+        ${ATTESTATION_LIBRARY_API_INCLUDE}
+        ${ATTESTATION_PARSERS_API_INCLUDE}
+        ${ATTESTATION_COMMONS_API_INCLUDE}
+        src)
 
 target_link_libraries(AppCore
         PUBLIC
         argtable3
         PRIVATE
         AttestationLibrary
+        AttestationParsers
+        AttestationCommons
         )
 
 add_executable(${PROJECT_NAME} src/main.cpp)
@@ -73,6 +79,8 @@ if (BUILD_ENCLAVE)
     target_include_directories(AppCoreEnclave
             PUBLIC
             ${ATTESTATION_LIBRARY_API_INCLUDE}
+            ${ATTESTATION_PARSERS_API_INCLUDE}
+            ${ATTESTATION_COMMONS_API_INCLUDE}
             src
             src/Enclave
             )
