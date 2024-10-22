@@ -61,6 +61,9 @@ Status QuoteVerifier::verify(const Quote& quote,
 {
     Optional<Status> qeIdentityStatus;
 
+    std::vector<uint8_t> fmspc = pckCert.getFmspc();
+    std::cout << bytesToHexString(fmspc) << std::endl;
+
     /// 4.1.2.4.4
     if (!_baseVerififer.commonNameContains(pckCert.getSubject(), constants::SGX_PCK_CN_PHRASE)) {
         LOG_ERROR("PCK Certificate. CN in Subject field does not contain \"SGX PCK Certificate\" phrase");

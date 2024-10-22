@@ -36,9 +36,6 @@ namespace intel { namespace sgx { namespace dcap {
 
 namespace {
     static const std::string quoteDefaultPath = "/Users/valentynfaychuk/Projects/DeTEE/code/SGX-TDX-DCAP-QuoteVerificationLibrary/Src/AttestationApp/sampleData/quote.dat";
-//    static const std::string trustedRootDefaultPath = "/Users/valentynfaychuk/Projects/DeTEE/code/SGX-TDX-DCAP-QuoteVerificationLibrary/Src/AttestationApp/sampleData/realTrustedRootCaCert.pem";
-//    static const std::string pckCertDefaultPath = "/Users/valentynfaychuk/Projects/DeTEE/code/SGX-TDX-DCAP-QuoteVerificationLibrary/Src/AttestationApp/sampleData/realPckCert.pem";
-//    static const std::string pckSigningChainDefaultPath = "/Users/valentynfaychuk/Projects/DeTEE/code/SGX-TDX-DCAP-QuoteVerificationLibrary/Src/AttestationApp/sampleData/realPckSignChain.pem";
     static const std::string trustedRootDefaultPath = "/Users/valentynfaychuk/Projects/DeTEE/code/SGX-TDX-DCAP-QuoteVerificationLibrary/Src/AttestationApp/sampleData/trustedRootCaCert.pem";
     static const std::string pckCertDefaultPath = "/Users/valentynfaychuk/Projects/DeTEE/code/SGX-TDX-DCAP-QuoteVerificationLibrary/Src/AttestationApp/sampleData/pckCert.pem";
     static const std::string pckSigningChainDefaultPath = "/Users/valentynfaychuk/Projects/DeTEE/code/SGX-TDX-DCAP-QuoteVerificationLibrary/Src/AttestationApp/sampleData/pckSignChain.pem";

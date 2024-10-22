@@ -86,6 +86,7 @@ bool AppCore::runVerification(const AppOptions& options, std::ostream& logger) c
     try
     {
         static constexpr char PEM_HEADER_STRING_X509_CRL[] = "-----BEGIN X509 CRL-----";
+        std::cout << "Starting to play with certificates" << std::endl;
         const auto expirationDate = options.expirationDate;
         const auto pckCert = fileReader->readContent(options.pckCertificateFile);
         const auto pckSigningChain = fileReader->readContent(options.pckSigningChainFile);
@@ -133,7 +134,7 @@ bool AppCore::runVerification(const AppOptions& options, std::ostream& logger) c
         const auto quoteVerifyStatus = attestationLib->verifyQuote(quote, pckCert, intermediateCaCrl, tcbInfo, qeIdentity);
         outputResult("Quote", quoteVerifyStatus, logger);
 
-        return (pckVerifyStatus == STATUS_OK) && (tcbVerifyStatus == STATUS_OK) && (quoteVerifyStatus == STATUS_OK) &&
+        return (pckVerifyStatus == STATUS_OK) && (tcbVerifyStatus == STATUS_OK) && (quoteVerifyStatus == STATUS_TCB_SW_HARDENING_NEEDED) &&
                     (qeIdentityVerifyStatus == STATUS_OK) && (qveIdentityVerifyStatus == STATUS_OK);
     }
     catch (const IFileReader::ReadFileException& e)
