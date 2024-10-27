@@ -106,8 +106,8 @@ Status AttestationLibraryAdapter::verifyQeIdentity(const std::string &qeIdentity
 }
 
 
-Status AttestationLibraryAdapter::getFmspcFromQuote(__attribute__((unused)) const std::vector<uint8_t> &quote,
-                                                    __attribute__((unused)) std::vector<uint8_t> &fmspc) const
+Status AttestationLibraryAdapter::getFmspcFromQuote([[maybe_unused]] const std::vector<uint8_t> &quote,
+                                                    [[maybe_unused]] std::vector<uint8_t> &fmspc) const
 {
     // use quote and fmspc
 

@@ -141,18 +141,40 @@ $ .\Build\Release\out\bin\Release\AttestationParsers_IT.exe
 $ .\Build\Release\out\bin\Release\AttestationParsers_UT.exe
 ````
 #### MacOS considerations
-You will need to install clang
+You will need cmake and clang on your Mac </br>
+You should also consider having cmake and clang from the xcode.
+
+```bash
+brew install cmake # /opt/homebrew/bin/cmake
+brew install clang # /opt/homebrew/opt/llvm/bin/clang
 ```
-brew install clang
+
+Next in the terminal use the following commands to build the library (from Src folder)
+
+```bash
+mkdir build && cd build
+cmake -DCMAKE_BUILD_TYPE=Release -G "Unix Makefiles" -DCMAKE_CXX_COMPILER=clang++ -DBUILD_DOCS=OFF -DBUILD_ATTESTATION_APP=OFF -DBUILD_TESTS=OFF -S ../ -B ./
+make
 ```
-You will need following environment variables to run cmake
+
+After you should see in `Src/build/Release/out/lib` the following artefacts
+
+```bash
+libAttestationCommons.dylib*   libQuoteVerification.dylib*
+libAttestationCommonsStatic.a  libQuoteVerificationStatic.a
+libAttestationParsers.dylib*   libargtable3.a
+libAttestationParsersStatic.a
 ```
--G "Unix Makefiles"
--DCMAKE_CXX_COMPILER=clang++
--DBUILD_DOCS=OFF
--DBUILD_ATTESTATION_APP=ON
--DBUILD_TESTS=ON
+
+In `/Src/AttestationLibrary/include/SgxEcdsaAttestation` you should be able to find
+the `QuoteVerification.h` which is the interface for the `libQuoteVerificationStatic.a`.
+To generate bindings for Rust use:
+
+```bash
+bindgen QuoteVerification.h -o qvl_bindings.rs
 ```
+
+ENJOY!
 
 # To run the DeTEE QVL POC follow this tutorial
 
