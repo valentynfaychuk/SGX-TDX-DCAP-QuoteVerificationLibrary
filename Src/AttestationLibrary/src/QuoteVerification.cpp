@@ -64,6 +64,35 @@ static constexpr size_t EXPECTED_CERTIFICATE_COUNT_IN_TCB_CHAIN = 2;
 
 using namespace intel::sgx;
 
+Status sgxAttestationGetFmspc(const char* pemPckCertificate, uint8_t* fmspc) {
+    if (!pemPckCertificate) {
+        LOG_ERROR("pemPckCertificate was not provided");
+        return STATUS_UNSUPPORTED_PCK_CERT_FORMAT;
+    }
+    try
+    {
+        auto pckCert = dcap::parser::x509::PckCertificate::parse(pemPckCertificate);
+        auto pckFmspc = pckCert.getFmspc();
+        safeMemcpy(fmspc, pckFmspc.data(), pckFmspc.size());
+        return STATUS_OK;
+    }
+    catch (const dcap::parser::FormatException& ex) /// 4.1.2.4.3
+    {
+        LOG_ERROR("PCK Certificate format error: {}", ex.what());
+        return STATUS_UNSUPPORTED_PCK_CERT_FORMAT;
+    }
+    catch (const dcap::parser::InvalidExtensionException& ex) /// 4.1.2.4.4
+    {
+        LOG_ERROR("PCK Certificate invalid extension error: {}", ex.what());
+        return STATUS_INVALID_PCK_CERT;
+    }
+    catch (const std::runtime_error&)
+    {
+        LOG_ERROR("The fmspc was not provided");
+        return STATUS_INVALID_PARAMETER;
+    }
+}
+
 const char* sgxAttestationGetVersion()
 {
     const auto fipsProviderName = std::string("fips");

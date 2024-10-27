@@ -68,6 +68,9 @@ struct IAttestationLibraryAdapter
                                     const std::string& pemRootCaCrl,
                                     const std::string& pemtrustedRootCaCertificate,
                                     const time_t& expirationDate) const = 0;
+
+    virtual Status getFmspcFromQuote(const std::vector<uint8_t>& quote,
+                                     std::vector<uint8_t>& fmspc) const = 0;
 };
 
 }}}

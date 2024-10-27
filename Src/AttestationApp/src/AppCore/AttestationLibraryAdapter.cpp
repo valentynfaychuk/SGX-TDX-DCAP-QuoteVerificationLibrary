@@ -105,4 +105,14 @@ Status AttestationLibraryAdapter::verifyQeIdentity(const std::string &qeIdentity
 #endif
 }
 
+
+Status AttestationLibraryAdapter::getFmspcFromQuote(__attribute__((unused)) const std::vector<uint8_t> &quote,
+                                                    __attribute__((unused)) std::vector<uint8_t> &fmspc) const
+{
+    // use quote and fmspc
+
+    // We don't have a trusted implementation for this function (from within the enclave)
+    return STATUS_OK; // A stub
+}
+
 }}}

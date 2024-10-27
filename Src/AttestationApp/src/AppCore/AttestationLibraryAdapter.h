@@ -72,6 +72,9 @@ public:
                             const std::string& pemTrustedRootCaCertificate,
                             const time_t& expirationDate) const override;
 
+    Status getFmspcFromQuote(const std::vector<uint8_t>& quote,
+                             std::vector<uint8_t>& fmspc) const override;
+
 private:
 #ifdef SGX_TRUSTED
     const EnclaveAdapter enclave = EnclaveAdapter();

@@ -171,6 +171,21 @@ typedef enum _status
     STATUS_TCB_TD_RELAUNCH_ADVISED_CONFIGURATION_NEEDED
 } Status;
 
+/**
+ * This function is responsible for retrieving the FMSPC from the provided quote.
+ *
+ * @param pemPckCertificate - Null terminated Intel SGX PCK certificate in PEM format.
+ * @param [OUT] fmspc - Provided buffer that output will be copied to.
+ *                      Returned 6 byte uint8_t array includes:
+ *  	- FMSPC extracted from the SGX PCK certificate
+ * @return Status code of the operation, one of:
+ *      - STATUS_OK
+ *      - STATUS_INVALID_PCK_CERT
+ *      - STATUS_INVALID_PARAMETER
+ *      - STATUS_UNSUPPORTED_PCK_CERT_FORMAT
+ */
+QVL_API Status sgxAttestationGetFmspc(const char* pemPckCertificate, uint8_t* fmspc);
+
 QVL_API Status sgxAttestationGetQuote(const char *pemPckCertificate, char* quote);
 
 /**
